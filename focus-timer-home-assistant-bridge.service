@@ -1,0 +1,15 @@
+[Unit]
+Description=Focus Timer to Home Assistant bridge
+After=graphical-session.target dbus.socket
+Requires=dbus.socket
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/focus-timer-home-assistant-bridge/env
+ExecStart=%h/.local/share/focus-timer-home-assistant-bridge/focus_timer_home_assistant_bridge.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
